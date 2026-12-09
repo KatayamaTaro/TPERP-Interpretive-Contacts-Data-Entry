@@ -53,3 +53,9 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# Data folder: volunteer name list + master Excel file stay local (not committed).
+# The empty folder itself is kept via data/.gitkeep.
+/data/*
+!/data/.gitkeep
+~$*.xlsx
