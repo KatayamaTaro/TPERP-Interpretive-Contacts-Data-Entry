@@ -28,7 +28,7 @@ VOLUNTEER_FILE <- file.path(DATA_DIR, "TPERP_VIP_Name_List.xlsx")  # first colum
 
 # Count columns on the paper data sheet, in order. Add/remove/rename here and the input
 # boxes, Excel columns and summaries all follow.
-COUNT_COLUMNS <- c("Rover", "Table", "Zone 1", "Zone 2", "Zone 1/2", "Zone 2/3")
+COUNT_COLUMNS <- c("Rover", "Table", "Zone 1", "Zone 1/2", "Zone 2", "Zone 2/3")
 
 # FALSE = calendar quarters/years (Q1 = Jan-Mar).
 # TRUE  = federal fiscal year (FY starts Oct 1; Q1 = Oct-Dec, FY2027 = Oct 2026 - Sep 2027).
@@ -45,6 +45,11 @@ DATA_COLUMNS <- c(NAME_COL, DATE_COL, COUNT_COLUMNS, TOTAL_COL, STAMP_COL)
 #*############################################################################################
 
 if (!dir.exists(DATA_DIR)) dir.create(DATA_DIR)
+
+# Serve the www/ folder (background image) at /assets, however the script is launched
+BACKGROUND_IMAGE   <- "background_ducks.webp"   # file inside www/
+BACKGROUND_OPACITY <- 0.15                      # 0 = invisible, 1 = fully opaque
+if (dir.exists("www")) addResourcePath("assets", normalizePath("www"))
 
 # Turn a column label like "Zone 1/2" into a safe Shiny input id ("cnt_Zone_1_2")
 count_id <- function(col) paste0("cnt_", gsub("[^A-Za-z0-9]+", "_", col))
@@ -220,13 +225,20 @@ count_inputs <- lapply(COUNT_COLUMNS, function(col) {
 })
 
 ui <- fluidPage(
-  tags$head(tags$style(HTML("
+  tags$head(tags$style(HTML(paste0("
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: url('assets/", BACKGROUND_IMAGE, "') center center / contain no-repeat;
+      opacity: ", BACKGROUND_OPACITY, ";
+    }
+    body { background-color: #ffffff; }
+    .well { background-color: rgba(245, 245, 245, 0.85); }
     .count-box { display: inline-block; width: 31%; margin-right: 1%; vertical-align: top; }
     .count-box .form-group { margin-bottom: 8px; }
     #status { font-weight: bold; font-size: 15px; }
     .status-ok { color: #2e7d32; } .status-warn { color: #b26a00; } .status-err { color: #c62828; }
     .selectize-dropdown-content { max-height: 320px; }
-  ")),
+  "))),
   # After each submit, jump the cursor back to the name box for the next paper row
   tags$script(HTML("
     Shiny.addCustomMessageHandler('focusName', function(x) {

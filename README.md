@@ -3,6 +3,7 @@ R Shiny tool for entering volunteer interpretive contacts in the intertidal zone
 
 ## Files
 * **`Interpretive_Contacts_Data_Entry.R`**: the Shiny app (UI + server).
+* **`www/background_ducks.webp`**: background image. Change `BACKGROUND_IMAGE` / `BACKGROUND_OPACITY` at the top of the script to swap it or make it more or less faint.
 * **`data/`**: local data folder. **It is git-ignored**, so names and counts never go to GitHub (only an empty `data/.gitkeep` is committed so the folder exists).
   * `data/TPERP_VIP_Name_List.xlsx`: volunteer names, one per row in the **first column** (`Last, First`). A header row such as `Volunteer` is skipped. If this exact file name isn't found, the app uses the newest `*Name_List*.xlsx` in `data/`.
   * `data/TPERP_Interpretive_Contacts_Master.xlsx`: the master workbook. The app creates it on the first submit and rewrites it after every change.
@@ -20,7 +21,7 @@ install.packages(c("shiny", "openxlsx"))
 ## Entering a Paper Sheet
 1. **Full Name**: click the box (or it's already focused) and type any part of the name, e.g. `smi`, `john` or `smi jo` for "Smith, John". Press **Enter** or **Tab** to choose the highlighted name.
 2. **Date**: set it once per sheet. It **stays set** after each submit.
-3. **Counts**: fill in Rover, Table, Zone 1, Zone 2, Zone 1/2 and Zone 2/3. A blank box counts as 0. The running **Total Contacts** updates as you type.
+3. **Counts**: fill in Rover, Table, Zone 1, Zone 1/2, Zone 2 and Zone 2/3. A blank box counts as 0. The running **Total Contacts** updates as you type.
 4. Click **Submit Entry**. The name and counts clear, and the cursor jumps back to the name box for the next row.
 
 The **Data Entry** tab shows the **last 5 entries** in the master file and every row **entered this session**.
@@ -36,7 +37,7 @@ The **Data Entry** tab shows the **last 5 entries** in the master file and every
 ## Master Excel Workbook Tabs
 | Tab | Contents |
 |---|---|
-| `Data` | Raw rows: Full Name, Date, Rover, Table, Zone 1, Zone 2, Zone 1/2, Zone 2/3, Total Contacts, Entered On |
+| `Data` | Raw rows: Full Name, Date, Rover, Table, Zone 1, Zone 1/2, Zone 2, Zone 2/3, Total Contacts, Entered On |
 | `Monthly_Summary` | Per month: # entries, # unique volunteers, each count column and Total Contacts |
 | `Quarterly_Summary` | The same totals per quarter |
 | `Yearly_Summary` | The same totals per year |
